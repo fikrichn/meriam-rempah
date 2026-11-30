@@ -33,7 +33,7 @@ export function drawGame(ctx, game, W, H) {
 
 function cameraFor(game, W, H) {
   const p = game.player;
-  const scale = game.shot ? 0.9 : 1;
+  const scale = game.shot ? 1.15 : 1;
   return {
     x: p.x - W / 2 / scale,
     y: p.y - H / 2 / scale,
@@ -77,8 +77,8 @@ function drawSea(ctx, game, cam, W, H) {
     ctx.stroke();
   }
 
-  // Compass rose at the chart's corner.
-  drawCompassRose(ctx, W - 92, 92, 46, game.world.windAngle, game.world.windStrength);
+  // Compass rose at the chart's corner, below the title ribbon.
+  drawCompassRose(ctx, W - 92, 152, 46, game.world.windAngle, game.world.windStrength);
 }
 
 function drawCompassRose(ctx, cx, cy, r, windAngle, strength) {
@@ -309,8 +309,8 @@ function drawHorizonMarks(ctx, game, cam, W, H) {
     if (e.hull <= 0) continue;
     const s = toScreen(cam, e.x, e.y);
     if (s.x > -20 && s.x < W + 20 && s.y > -20 && s.y < H + 20) continue;
-    const cx = Math.max(30, Math.min(W - 30, s.x));
-    const cy = Math.max(30, Math.min(H - 30, s.y));
+    const cx = Math.max(50, Math.min(W - 50, s.x));
+    const cy = Math.max(50, Math.min(H - 50, s.y));
     ctx.fillStyle = e.kind === 'navy' ? '#7fa3e8' : '#e8b07f';
     ctx.beginPath();
     ctx.moveTo(cx, cy - 10);
@@ -333,7 +333,7 @@ function panel(ctx, x, y, w, h) {
 function drawHud(ctx, game, W, H) {
   const p = game.player;
   // Crew and cargo panel, top left: the manifest the judge must see.
-  const px = 14, py = 14, pw = 250, ph = 196;
+  const px = 14, py = 14, pw = 250, ph = 206;
   panel(ctx, px, py, pw, ph);
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 15px Georgia, serif';
@@ -343,12 +343,12 @@ function drawHud(ctx, game, W, H) {
   ctx.font = '13px Georgia, serif';
   ctx.fillText(`Awak  ${p.crew}/${p.maxCrew}   ·   Layar ${['Turun', 'Separo', 'Penuh', 'Kencang'][p.sail]}`, px + 12, py + 44);
   // Hull bar.
-  bar(ctx, px + 12, py + 54, pw - 24, 10, p.hull / p.maxHull, '#e87f7f', 'Lambung');
-  ctx.fillText(`Emas  ${p.gold}`, px + 12, py + 88);
-  ctx.fillText(`Misi  ${missionsDone(game.missions)}/${game.missions.length} selesai`, px + 12, py + 106);
+  bar(ctx, px + 12, py + 56, pw - 24, 10, p.hull / p.maxHull, '#e87f7f', 'Lambung');
+  ctx.fillText(`Emas  ${p.gold}`, px + 12, py + 100);
+  ctx.fillText(`Misi  ${missionsDone(game.missions)}/${game.missions.length} selesai`, px + 12, py + 118);
   ctx.fillStyle = PALETTE.dim;
-  ctx.fillText('Kargo:', px + 12, py + 126);
-  let cy = py + 144;
+  ctx.fillText('Kargo:', px + 12, py + 138);
+  let cy = py + 156;
   for (const [cargo, n] of Object.entries(p.cargo)) {
     if (n <= 0) continue;
     ctx.fillStyle = cargo === 'spice' ? '#e07840' : cargo === 'silk' ? '#d9a441' : '#7fb069';
@@ -358,7 +358,7 @@ function drawHud(ctx, game, W, H) {
     cy += 17;
   }
   ctx.fillStyle = PALETTE.dim;
-  ctx.fillText(`Muat ${cargoTotal(p)}/${40} peti`, px + 12, py + 182);
+  ctx.fillText(`Muat ${cargoTotal(p)}/40 peti`, px + 12, py + 200);
 
   // Current contract, bottom left.
   const active = game.missions.find((m) => !m.done);
@@ -390,7 +390,7 @@ function bar(ctx, x, y, w, h, frac, color, label) {
   ctx.fillRect(x, y, w * Math.max(0, Math.min(1, frac)), h);
   ctx.fillStyle = PALETTE.ink;
   ctx.font = '11px Georgia, serif';
-  ctx.fillText(label, x, y - 4);
+  ctx.fillText(label, x, y + h + 12);
 }
 
 function drawMinimap(ctx, game, W, H) {
@@ -502,7 +502,7 @@ function drawPort(ctx, game, W, H) {
   y += 12;
   ctx.fillStyle = PALETTE.gold;
   ctx.font = 'bold 15px Georgia, serif';
-  ctx.fillText('GALANGAN — klik: beli (B), jual (J), rekrut (K), perbaiki (R), layar (L)', px + 24, y);
+  ctx.fillText('GALANGAN — tombol: beli (B), jual (J), rekrut (K), perbaiki (R), peningkatan (L)', px + 24, y);
   y += 24;
   ctx.fillStyle = PALETTE.dim;
   ctx.font = '13px Georgia, serif';

@@ -3,8 +3,8 @@
 // the merchants flee and the navy hunts.
 
 import { WORLD, SHIP, ENEMY } from './config.js';
-import { angleDiff, clamp, dist, windFactor } from './random.js';
-import { onLand, hitReef, nearestPort } from './world.js';
+import { angleDiff, clamp, dist } from './random.js';
+import { onLand, hitReef, nearestPort, windFactor } from './world.js';
 
 let nextId = 1;
 

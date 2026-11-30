@@ -92,7 +92,7 @@ function spawnEnemy(kind) {
 }
 
 function screenPosToWorld(mx, my) {
-  const scale = game.shot ? 0.9 : 1;
+  const scale = game.shot ? 1.15 : 1;
   const camX = game.player.x - W / 2 / scale;
   const camY = game.player.y - H / 2 / scale;
   return { x: camX + mx / scale, y: camY + my / scale };

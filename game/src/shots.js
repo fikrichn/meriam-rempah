@@ -18,11 +18,12 @@ export function setupShot(game, name, seed) {
     // cargo panel up, a merchant on the horizon, title ribbon on top.
     game.screen = 'sail';
     game.titleRibbon = true;
-    p.x = 1500; p.y = 1150; p.heading = -0.6; p.sail = 3; p.speed = 90;
+    p.x = 1500; p.y = 1150; p.heading = 0.6; p.sail = 3; p.speed = 90;
     p.cargo = { spice: 6, silk: 3, rum: 4 };
-    const m = makeEnemy('merchant', 2050, 760, 2.4);
+    const m = makeEnemy('merchant', 1950, 1080, 2.4);
     m.speed = 55;
     game.enemies.push(m);
+    game.aimSide = 1; // Arc sweeps open water down-left, away from the ribbon.
   } else if (name === 'battle') {
     // Broadside weather: the cannon arc on the water, balls in the air,
     // an enemy sail close and a navy patrol on the horizon.
@@ -32,7 +33,7 @@ export function setupShot(game, name, seed) {
     p.hull = 82;
     const foe = makeEnemy('merchant', 1680, 1010, 1.2);
     foe.speed = 50; foe.hull = 22;
-    const navy = makeEnemy('navy', 2350, 700, 2.8);
+    const navy = makeEnemy('navy', 2300, 1100, 2.8);
     navy.speed = 80;
     game.enemies.push(foe, navy);
     game.aimSide = 1;
